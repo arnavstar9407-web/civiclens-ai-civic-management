@@ -2,6 +2,10 @@
 
 CivicLens is a civic infrastructure reporting workspace for residents and city operations teams. It brings issue descriptions, locations, status updates and reporting insights into one interface.
 
+## Delivery status
+
+Public repository and production deployment URLs are pending an independent privacy review. See [delivery evidence](evidence/SHIP.md) for the current status.
+
 ## Features
 
 - Responsive public landing page and demo workspace
