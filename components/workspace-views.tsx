@@ -63,9 +63,9 @@ export function IssueDetail({ complaint: c, onUpdate }: { complaint: Complaint; 
       {c.photo && <img className="detail-photo" src={c.photo} alt="Photograph attached to report"/>}
       <h2 className="subheading">Status timeline</h2><div className="timeline">{[...c.history].reverse().map((h,i) => <div key={i}><i/><strong>{h.note}</strong><small>{formatDate(h.at)} · {h.status}</small></div>)}</div>
     </section><section className="panel padded"><h2>Management update</h2><p>Demo controls for city operations.</p><form className="stack-form" onSubmit={e => { e.preventDefault(); onUpdate(c.id,status,department,severity); setSaved(true); }}>
-      <label>Status<select value={status} onChange={e => { setStatus(e.target.value as Status); setSaved(false); }}>{statuses.map(s => <option key={s}>{s}</option>)}</select></label>
-      <label>Department<select value={department} onChange={e => { setDepartment(e.target.value as Department); setSaved(false); }}>{departments.map(s => <option key={s}>{s}</option>)}</select></label>
-      <label>Priority<select value={severity} onChange={e => { setSeverity(e.target.value as Severity); setSaved(false); }}>{severities.map(s => <option key={s}>{s}</option>)}</select></label>
+      <label>Status<select aria-label="Status" value={status} onChange={e => { setStatus(e.target.value as Status); setSaved(false); }}>{statuses.map(s => <option key={s}>{s}</option>)}</select></label>
+      <label>Department<select aria-label="Department" value={department} onChange={e => { setDepartment(e.target.value as Department); setSaved(false); }}>{departments.map(s => <option key={s}>{s}</option>)}</select></label>
+      <label>Priority<select aria-label="Priority" value={severity} onChange={e => { setSeverity(e.target.value as Severity); setSaved(false); }}>{severities.map(s => <option key={s}>{s}</option>)}</select></label>
       <button className="button primary" type="submit">Save update</button>{saved && <span role="status" className="success-text">Update saved.</span>}</form>
     </section></div></>;
 }

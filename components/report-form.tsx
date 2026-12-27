@@ -59,8 +59,8 @@ export function ReportForm({ data, onSubmit }: { data: WorkspaceData; onSubmit: 
       <Card className="padded stack-form"><h2>Issue details</h2>
         <label>Issue title<input value={form.title} maxLength={120} onChange={e => change("title",e.target.value)} placeholder="e.g. Pothole near the bus stop"/></label>
         <label>Description<textarea value={form.description} maxLength={2000} onChange={e => change("description",e.target.value)} rows={4} placeholder="Describe what you noticed and any impact."/></label>
-        <div className="form-row"><label>Category<select value={form.category} onChange={e => change("category", e.target.value as ReportInput["category"])}>{categories.map(c => <option key={c}>{c}</option>)}</select></label>
-          <label>Severity<select value={form.severity} onChange={e => change("severity", e.target.value as ReportInput["severity"])}>{severities.map(s => <option key={s}>{s}</option>)}</select></label></div>
+        <div className="form-row"><label>Category<select aria-label="Category" value={form.category} onChange={e => change("category", e.target.value as ReportInput["category"])}>{categories.map(c => <option key={c}>{c}</option>)}</select></label>
+          <label>Severity<select aria-label="Severity" value={form.severity} onChange={e => change("severity", e.target.value as ReportInput["severity"])}>{severities.map(s => <option key={s}>{s}</option>)}</select></label></div>
         <div className="analysis-box"><button type="button" className="text-link" onClick={analyze} disabled={busy}><Sparkles size={17}/> {busy ? "Analyzing…" : "Get issue suggestions"}</button>
           {analysis && <div className="analysis-result" role="status"><strong>{analysis.method === "provider" ? "AI provider suggestions" : "Local rule suggestions"}</strong>
             <p>{analysis.summary}</p><p>{analysis.category} · {analysis.severity} · {analysis.department}</p>
