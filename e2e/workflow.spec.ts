@@ -25,3 +25,14 @@ test("citizen reports an issue and city operations update it", async ({ page }) 
   await expect(page.getByRole("heading", {name:"Civic analytics"})).toBeVisible();
   await expect(page.getByText("Resolution rate")).toBeVisible();
 });
+
+test("map and analytics reflect the demo reports", async ({ page }) => {
+  await page.goto("/workspace/map");
+  await expect(page.getByRole("heading", { name: "Issue map" })).toBeVisible();
+  await expect(page.locator(".leaflet-interactive")).toHaveCount(12);
+  await page.getByLabel("Map category").selectOption("Road damage");
+  await expect(page.locator(".leaflet-interactive")).toHaveCount(2);
+  await page.getByRole("link", { name: "Analytics", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Civic analytics" })).toBeVisible();
+  await expect(page.locator(".metric-card").filter({ hasText: "Total reports" })).toContainText("12");
+});
