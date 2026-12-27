@@ -6,7 +6,7 @@
 - Vercel production [CivicLens demo](https://civiclens-ai-civic-management.vercel.app)
 - Deployment date 27 December 2026
 
-The GitHub repository was created with public visibility. The public GitHub API confirmed that the remote HEAD matched the local commit and returned HTTP 200 for AGENTS.md, README.md, this document and the CI workflow. The initial Actions run was in progress at verification time.
+The GitHub repository was created with public visibility. The public GitHub API confirmed that the remote HEAD matched the local commit and returned HTTP 200 for AGENTS.md, README.md, this document and the CI workflow. Initial Actions runs failed during Playwright browser installation on an unsupported Ubuntu version. The workflow now pins Ubuntu 24.04 and the replacement run is pending verification.
 
 The Vercel CLI deployed the committed Next.js source to production. An unauthenticated browser loaded the landing page with HTTP 200 and verified demo entry, report submission, management status updates, the citizen report, map markers and analytics.
 
