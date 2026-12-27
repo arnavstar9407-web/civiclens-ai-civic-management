@@ -4,7 +4,10 @@ CivicLens is a civic infrastructure reporting workspace for residents and city o
 
 ## Delivery status
 
-Public repository and production deployment URLs are pending an independent privacy review. See [delivery evidence](evidence/SHIP.md) for the current status.
+- [GitHub repository](https://github.com/arnavstar9407-web/civiclens-ai-civic-management)
+- [Live CivicLens demo](https://civiclens-ai-civic-management.vercel.app)
+
+See [delivery evidence](evidence/SHIP.md) for verification results and limitations.
 
 ## Features
 
@@ -77,7 +80,7 @@ The Playwright workflow covers entering the demo, submitting a report, updating 
 
 ## Deployment
 
-Import the repository into Vercel as a Next.js project. The included `vercel.json` selects the production build. Add optional environment variables in the project settings if needed, then deploy. The demo works without external credentials. No live deployment is claimed here.
+Import the repository into Vercel as a Next.js project. The included `vercel.json` selects the production build. Add optional environment variables in the project settings if needed, then deploy. The demo works without external credentials.
 
 If GitHub CLI is installed, authenticate and check the target before publishing
 
